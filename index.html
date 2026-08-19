@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V4 Company — Mídia Programática (Adsplay) | Travel Rock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --wine:#6E0E1A;
+    --wine-lt:#8C1428;
+    --wine-dp:#3D0810;
+    --red-hi:#B3182C;
+    --gold:#FFC02A;
+    --green:#52CC5A;
+    --bg-0:#0A0A0B;
+    --bg-1:#131315;
+    --bg-2:#1A1A1D;
+    --bg-card:#161618;
+    --line:#2B2B2E;
+    --text-hi:#F5F5F5;
+    --text-mid:#ABABB0;
+    --text-lo:#6C6C72;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg-0); color:var(--text-hi); font-family:'Montserrat',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; scroll-behavior:smooth;}
+  ::selection{background:var(--wine); color:#fff;}
+  ::-webkit-scrollbar{width:10px; height:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg-0);}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:6px;}
+
+  a{color:inherit;}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 28px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:linear-gradient(180deg, var(--bg-0) 0%, rgba(10,10,11,0.94) 100%);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-bar{height:4px; background:linear-gradient(90deg, var(--wine-dp) 0%, var(--wine) 45%, var(--red-hi) 100%);}
+  .header-inner{display:flex; align-items:center; justify-content:space-between; padding:20px 28px; gap:24px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:14px;}
+  .v4-mark{
+    width:40px; height:40px; position:relative; flex:none;
+    background:var(--wine);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 30% 100%, 0% 70%);
+    box-shadow:0 4px 18px rgba(110,14,26,0.45);
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text .b1{font-weight:800; font-size:15px; letter-spacing:0.5px; color:var(--text-hi);}
+  .brand-text .b2{font-weight:600; font-size:11px; letter-spacing:2.5px; color:var(--text-lo); text-transform:uppercase;}
+  .report-title{text-align:right;}
+  .report-title .rt1{font-weight:700; font-size:14px; color:var(--text-hi);}
+  .report-title .rt2{font-weight:500; font-size:11.5px; color:var(--text-lo); letter-spacing:0.5px;}
+  .report-title .rt3{font-weight:600; font-size:11px; color:var(--wine-lt); letter-spacing:0.5px; margin-top:2px;}
+
+  nav{display:flex; gap:6px; padding:0 28px 0; max-width:1280px; margin:0 auto; overflow-x:auto;}
+  nav button{
+    background:none; border:none; color:var(--text-lo); font-family:inherit;
+    font-weight:700; font-size:13px; letter-spacing:0.4px; text-transform:uppercase;
+    padding:14px 18px 12px; cursor:pointer; position:relative; white-space:nowrap;
+    transition:color .2s;
+  }
+  nav button .num{font-weight:800; opacity:.55; margin-right:8px; font-size:11px;}
+  nav button:hover{color:var(--text-hi);}
+  nav button.active{color:var(--text-hi);}
+  nav button.active::after{
+    content:''; position:absolute; left:18px; right:18px; bottom:0; height:3px;
+    background:var(--wine-lt); border-radius:3px 3px 0 0;
+  }
+
+  main{padding:36px 0 80px;}
+  .view{display:none; animation:fadeIn .35s ease;}
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-head{margin-bottom:22px;}
+  .eyebrow{font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--wine-lt); margin-bottom:6px;}
+  h1.page-title{font-size:30px; font-weight:800; letter-spacing:-0.3px;}
+  .page-sub{color:var(--text-mid); font-size:14px; margin-top:6px; max-width:680px; line-height:1.5;}
+
+  .callout{
+    background:linear-gradient(135deg, rgba(110,14,26,0.16) 0%, rgba(110,14,26,0.04) 100%);
+    border:1px solid rgba(110,14,26,0.4); border-left:4px solid var(--wine-lt);
+    border-radius:10px; padding:16px 20px; margin-bottom:22px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .callout.warn{background:linear-gradient(135deg, rgba(255,192,42,0.12) 0%, rgba(255,192,42,0.03) 100%); border-color:rgba(255,192,42,0.35); border-left-color:var(--gold);}
+  .callout .ci{font-size:18px; line-height:1; flex:none; margin-top:1px;}
+  .callout p{font-size:13px; color:var(--text-mid); line-height:1.55;}
+  .callout p b{color:var(--text-hi);}
+
+  .kpi-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:28px;}
+  .kpi{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 20px 18px; position:relative; overflow:hidden;
+  }
+  .kpi::before{content:''; position:absolute; top:0; left:0; width:100%; height:3px; background:var(--accent, var(--wine-lt));}
+  .kpi .k-label{font-size:11.5px; font-weight:700; color:var(--text-lo); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px;}
+  .kpi .k-value{font-size:26px; font-weight:800; letter-spacing:-0.3px; line-height:1.1;}
+  .kpi .k-value .unit{font-size:14px; font-weight:600; color:var(--text-mid); margin-left:2px;}
+  .kpi .k-note{font-size:11.5px; color:var(--text-lo); margin-top:8px; line-height:1.4;}
+  .kpi.big{grid-column:span 2;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+  .card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:14px;
+    padding:22px; margin-bottom:16px;
+  }
+  .card-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:8px;}
+  .card-title{font-size:15px; font-weight:700;}
+  .card-tag{font-size:11px; color:var(--text-lo); font-weight:600;}
+  .chart-box{position:relative; height:280px;}
+  .chart-box.tall{height:340px;}
+  .chart-box.short{height:200px;}
+
+  .note-box{
+    background:rgba(110,14,26,0.09); border:1px solid rgba(110,14,26,0.3); border-radius:10px;
+    padding:12px 16px; font-size:12.5px; color:var(--text-mid); line-height:1.5; margin-top:14px;
+  }
+  .note-box b{color:var(--text-hi);}
+  .note-box.warn{background:rgba(255,192,42,0.07); border-color:rgba(255,192,42,0.3);}
+  .note-box.danger{background:rgba(179,24,44,0.12); border-color:rgba(179,24,44,0.4);}
+  .note-box.info{background:rgba(255,255,255,0.03); border-color:var(--line);}
+  .note-box.good{background:rgba(82,204,90,0.08); border-color:rgba(82,204,90,0.3);}
+
+  .rank-list{display:flex; flex-direction:column; gap:10px;}
+  .rank-row{display:flex; align-items:center; gap:12px;}
+  .rank-row .r-label{font-size:12.5px; color:var(--text-mid); width:150px; flex:none; font-weight:600;}
+  .rank-row .r-bar-bg{flex:1; height:10px; background:var(--bg-1); border-radius:6px; overflow:hidden;}
+  .rank-row .r-bar{height:100%; background:linear-gradient(90deg, var(--wine-dp), var(--wine-lt)); border-radius:6px;}
+  .rank-row .r-pos{font-size:11px; color:var(--text-lo); width:20px; text-align:right; flex:none;}
+
+  .tbl{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px;}
+  .tbl th{text-align:left; color:var(--text-lo); font-weight:700; text-transform:uppercase; font-size:10.5px; letter-spacing:0.5px; padding:8px 10px; border-bottom:1px solid var(--line);}
+  .tbl td{padding:9px 10px; border-bottom:1px solid var(--line); color:var(--text-mid);}
+  .tbl td b{color:var(--text-hi);}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl .flag{color:var(--gold); font-weight:800;}
+  .tbl .total-row td{color:var(--text-hi); font-weight:700; background:var(--bg-1);}
+
+  .pill{display:inline-block; padding:2px 9px; border-radius:20px; font-size:10.5px; font-weight:700; letter-spacing:0.3px;}
+  .pill.danger{background:rgba(179,24,44,0.2); color:#F0899A;}
+  .pill.good{background:rgba(82,204,90,0.15); color:var(--green);}
+  .pill.muted{background:rgba(255,255,255,0.06); color:var(--text-mid);}
+
+  .rec-list{display:flex; flex-direction:column; gap:14px;}
+  .rec{display:flex; gap:14px; background:var(--bg-1); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .rec .rec-num{font-size:20px; font-weight:800; color:var(--wine-lt); flex:none; width:34px;}
+  .rec .rec-title{font-size:13.5px; font-weight:700; margin-bottom:4px;}
+  .rec .rec-body{font-size:12.5px; color:var(--text-mid); line-height:1.55;}
+
+  .split-summary{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px;}
+  .csum{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--bg-1); border-top:3px solid var(--c,var(--wine-lt));}
+  .csum .cs-name{font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--c,var(--wine-lt)); margin-bottom:8px;}
+  .csum .cs-val{font-size:20px; font-weight:800;}
+  .csum .cs-sub{font-size:11.5px; color:var(--text-lo); margin-top:4px;}
+
+  footer{border-top:1px solid var(--line); padding:26px 0; text-align:center; color:var(--text-lo); font-size:11.5px;}
+
+  @media (max-width:900px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .kpi.big{grid-column:span 2;}
+    .grid-2, .grid-3, .split-summary{grid-template-columns:1fr;}
+    .report-title{display:none;}
+    .rank-row .r-label{width:110px;}
+  }
+  @media (max-width:520px){
+    .kpi-grid{grid-template-columns:1fr;}
+    .kpi.big{grid-column:span 1;}
+  }
+
+  :focus-visible{outline:2px solid var(--wine-lt); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar"></div>
+  <div class="header-inner wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand">
+      <div class="v4-mark" aria-hidden="true"></div>
+      <div class="brand-text">
+        <div class="b1">V4 COMPANY</div>
+        <div class="b2">Growth Partner</div>
+      </div>
+    </div>
+    <div class="report-title">
+      <div class="rt1">Mídia Programática — Adsplay</div>
+      <div class="rt2">20 MAI – 18 AGO 2026 · 91 DIAS</div>
+      <div class="rt3">CLIENTE: TRAVEL ROCK</div>
+    </div>
+  </div>
+  <nav class="wrap" id="tabnav" style="padding-left:0; padding-right:0;">
+    <button class="active" data-view="resumo"><span class="num">01</span>Resumo</button>
+    <button data-view="midia"><span class="num">02</span>Desempenho de Mídia</button>
+    <button data-view="qualidade"><span class="num">03</span>Qualidade de Tráfego</button>
+    <button data-view="ga4"><span class="num">04</span>Tráfego e Site</button>
+    <button data-view="cpl"><span class="num">05</span>Impacto no CPL</button>
+    <button data-view="insights"><span class="num">06</span>Insights e Recomendação</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 01 RESUMO ============ -->
+  <section class="view active" id="view-resumo">
+    <div class="section-head">
+      <div class="eyebrow">Avaliação de Canal</div>
+      <h1 class="page-title">Mídia programática: o que os 91 dias mostram</h1>
+      <p class="page-sub">Investimento, alcance e o papel real da Adsplay dentro do mix de mídia da Travel Rock — de 20/mai a 18/ago/2026.</p>
+    </div>
+
+    <div class="callout">
+      <div class="ci">📌</div>
+      <p><b>Este relatório é a análise pendente para a reunião de check-in.</b> O budget de Mídia Programática (R$&nbsp;5.000/mês) foi tratado separadamente do budget de performance (Meta+Google+TikTok) nos últimos planejamentos, com a decisão de continuidade do canal aguardando esta apresentação. A campanha atual da Adsplay encerra em <b>24/08/2026</b>; a próxima temporada mudaria o público-alvo para famílias de alunos do 9º ano.</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="ci">⚠️</div>
+      <p><b>Enquadramento importante:</b> não existe atribuição direta de lead à Mídia Programática nas fontes de dados atuais (nem na Análise Mensal de Leads V4, nem no gerenciador da Adsplay). O papel do canal, pelos dados disponíveis, é de <b>tráfego assistido e alimentação de públicos de remarketing</b> usados depois por Meta, Google e TikTok — não de geração direta de lead. Este relatório trata a contribuição da Adsplay como evidência correlacional, não como atribuição causal isolada (veja aba 05).</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi big" style="--accent:var(--wine-lt)">
+        <div class="k-label">Investimento no período</div>
+        <div class="k-value">R$&nbsp;13.987,34 <span class="unit">/ R$ 15.000 (93,2%)</span></div>
+        <div class="k-note">Consistente com ~R$5.000/mês (mai a ago, budget dedicado à Mídia Programática)</div>
+      </div>
+      <div class="kpi" style="--accent:var(--red-hi)">
+        <div class="k-label">Impressões</div>
+        <div class="k-value">1.331.299</div>
+        <div class="k-note">Alcance: 591.592 · Frequência: 2,25</div>
+      </div>
+      <div class="kpi" style="--accent:var(--gold)">
+        <div class="k-label">Cliques / CTR</div>
+        <div class="k-value">33.097 <span class="unit">· 2,49%</span></div>
+        <div class="k-note">CPC R$ 0,42 · CPM R$ 10,51</div>
+      </div>
+      <div class="kpi" style="--accent:var(--green)">
+        <div class="k-label">Tráfego assistido</div>
+        <div class="k-value">836</div>
+        <div class="k-note">Métrica própria da Adsplay — conversões em que o display teve papel assistivo</div>
+      </div>
+      <div class="kpi" style="--accent:var(--wine-lt)">
+        <div class="k-label">Sessões geradas (GA4)</div>
+        <div class="k-value">24.660</div>
+        <div class="k-note">16.763 usuários · "programática/cpm" é a principal origem de sessão no site</div>
+      </div>
+      <div class="kpi big" style="--accent:var(--red-hi)">
+        <div class="k-label">Segmento de melhor performance</div>
+        <div class="k-value" style="font-size:18px;">Pais com interesse em matrícula do filho</div>
+        <div class="k-note">CTR 7,08% — quase 3x a média geral do canal (2,49%)</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Ritmo de investimento vs. teto</div>
+          <div class="card-tag">R$, período completo</div>
+        </div>
+        <div class="chart-box short"><canvas id="chart-budget"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Dispositivos (impressões)</div>
+          <div class="card-tag">Adsplay Display</div>
+        </div>
+        <div class="chart-box short"><canvas id="chart-devices-resumo"></canvas></div>
+      </div>
+    </div>
+
+    <div class="note-box info">
+      <b>Como ler este relatório:</b> a aba 02 detalha o desempenho da mídia em si (estratégias, criativos, dispositivos). A aba 03 traz um alerta de qualidade de tráfego que precisa de atenção antes de qualquer renovação. A aba 04 mostra o efeito no site via GA4. A aba 05 é o cruzamento com custo por lead dos canais de performance — o núcleo da "avaliação de impacto". A aba 06 fecha com recomendação para a decisão de continuidade.
+    </div>
+  </section>
+
+  <!-- ============ 02 DESEMPENHO DE MÍDIA ============ -->
+  <section class="view" id="view-midia">
+    <div class="section-head">
+      <div class="eyebrow">Adsplay Display</div>
+      <h1 class="page-title">Estratégias, criativos e quem foi alcançado</h1>
+      <p class="page-sub">Onde o investimento concentrou impressões, e onde ele efetivamente gerou cliques qualificados.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Estratégias (públicos) — CTR vs. volume</div>
+        <div class="card-tag">4 de 11 estratégias · maior volume de impressão</div>
+      </div>
+      <div class="chart-box tall"><canvas id="chart-estrategias"></canvas></div>
+      <div class="note-box good">
+        <b>"Pais com interesse em matrícula de filho na faculdade"</b> tem CTR de 7,08% — quase 3x a média do canal (2,49%) — com volume relevante (170.719 impressões, 12.092 cliques). É a estratégia que sustenta a maior parte dos cliques de qualidade do canal.
+      </div>
+      <div class="note-box warn">
+        <b>"Categorias Educação estudar no exterior + Wishlists"</b> é a estratégia de maior alcance (233.932 impressões — a maior do canal) mas o pior CTR (0,21%). Concentra volume sem converter em cliques — candidata natural a redução de budget dentro do canal.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Criativos — top 4 de 32</div>
+          <div class="card-tag">Por CTR</div>
+        </div>
+        <div class="chart-box"><canvas id="chart-criativos"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Perfil demográfico observado</div>
+          <div class="card-tag">Faixa etária por impressão · ordem, sem escala absoluta no relatório de origem</div>
+        </div>
+        <div class="rank-list" id="rank-idade" style="margin-top:8px;"></div>
+        <div class="note-box info" style="margin-top:16px;">
+          <b>Gênero:</b> 55% feminino, 45% masculino. O perfil (pico em 35–54 anos, leve maioria feminina) é coerente com a segmentação estratégica: o público-alvo real da campanha são os pais, não os estudantes.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Concentração geográfica (impressões)</div>
+        <div class="card-tag">Top 5 cidades · ordem, sem escala absoluta no relatório de origem</div>
+      </div>
+      <div class="rank-list" id="rank-geo"></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 QUALIDADE DE TRÁFEGO ============ -->
+  <section class="view" id="view-qualidade">
+    <div class="section-head">
+      <div class="eyebrow">Antes de renovar — atenção aqui</div>
+      <h1 class="page-title">Qualidade de tráfego e ressalvas de dado</h1>
+      <p class="page-sub">Dois pontos que precisam ser resolvidos com a Adsplay antes de qualquer decisão de continuidade.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Top sites/apps por CTR</div>
+        <div class="card-tag">Onde o display foi exibido — apps mobile</div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>App / Site</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th></th></tr></thead>
+        <tbody id="tbl-sites"></tbody>
+        <tbody><tr class="total-row"><td>Total geral (5.941 sites)</td><td>1.331.299</td><td>33.097</td><td>2,49%</td><td></td></tr></tbody>
+      </table>
+      <div class="note-box danger">
+        <b>Alerta de tráfego suspeito:</b> "Merge Restyle" (CTR 57,79%) e "DramaBox" (CTR 51,03%) têm CTRs muito fora da curva — a média geral do canal é 2,49%. Esse padrão (CTR extremo em apps de jogo/entretenimento casual) é característico de cliques acidentais ou tráfego de baixa qualidade, mesmo com a lista de bloqueio da Adsplay ativa. <b>Recomendação: pedir à Adsplay a exclusão explícita desses placements antes de renovar o budget</b>, e conferir se o "Tráfego Assistido" (836) está inflado por esses cliques.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Ressalvas de exportação de dado</div>
+        <div class="card-tag">Identificadas ao comparar os relatórios de 7 dias e de 91 dias</div>
+      </div>
+      <div class="note-box warn">
+        <b>1. Tabela "Dados Gerais de Tráfego" (GA4) veio idêntica nos dois exports.</b> Os mesmos números linha a linha aparecem tanto no relatório de 7 dias (12–18/ago) quanto no de 91 dias (20/mai–18/ago) — sinal de que o widget do Looker/Adsplay não recalculou para o período completo. Tratamos essa tabela como direcional (ex.: "programática/cpm é a principal origem"), não como valor absoluto de 91 dias.
+      </div>
+      <div class="note-box warn">
+        <b>2. Connect Rate acima de 100% nos primeiros dias do relatório de 91 dias</b> (21/mai–2/jun, valores de 376%, 345%, 244%...). É erro de renderização do gráfico (provável eixo duplicado), não dado real. Esse trecho foi excluído das leituras de tendência.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 TRÁFEGO E SITE (GA4) ============ -->
+  <section class="view" id="view-ga4">
+    <div class="section-head">
+      <div class="eyebrow">Google Analytics 4</div>
+      <h1 class="page-title">O efeito no site</h1>
+      <p class="page-sub">Como o tráfego vindo da Adsplay se comporta no site, comparado às demais origens — 20/mai a 18/ago/2026.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi" style="--accent:var(--wine-lt)">
+        <div class="k-label">Usuários</div>
+        <div class="k-value">16.763</div>
+      </div>
+      <div class="kpi" style="--accent:var(--red-hi)">
+        <div class="k-label">Sessões</div>
+        <div class="k-value">24.660</div>
+      </div>
+      <div class="kpi" style="--accent:var(--gold)">
+        <div class="k-label">Connect Rate</div>
+        <div class="k-value">74,28%</div>
+      </div>
+      <div class="kpi" style="--accent:var(--green)">
+        <div class="k-label">Duração média / eventos</div>
+        <div class="k-value" style="font-size:20px;">00:01:40</div>
+        <div class="k-note">110.420 eventos · 99,16% taxa de engajamento</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Sessões por dispositivo</div>
+          <div class="card-tag">GA4</div>
+        </div>
+        <div class="chart-box short"><canvas id="chart-ga4-devices"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Sessões engajadas por gênero</div>
+          <div class="card-tag">GA4 — 85,3% sem identificação (unknown)</div>
+        </div>
+        <div class="chart-box short"><canvas id="chart-ga4-gender"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Origem / mídia — top da lista</div>
+        <div class="card-tag">Ordenado por sessões · tabela com ressalva (ver aba 03)</div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Origem/mídia</th><th>Novos usuários</th><th>Sessões</th><th>Visualizações</th><th>Duração média</th><th>Engajamento</th></tr></thead>
+        <tbody id="tbl-origem"></tbody>
+      </table>
+      <div class="note-box info">
+        <b>"programática/cpm" lidera em sessões</b> entre as origens listadas, acima de orgânico, cpc e social — consistente com o papel de topo de funil do canal. Números tratados como direcionais (ver ressalva na aba 03).
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 IMPACTO NO CPL ============ -->
+  <section class="view" id="view-cpl">
+    <div class="section-head">
+      <div class="eyebrow">Cruzamento com Performance</div>
+      <h1 class="page-title">CPL por canal: antes e depois do remarketing</h1>
+      <p class="page-sub">Bariloche (BRC 27) — Meta Ads, Google Ads e TikTok Ads, abril a agosto (1–15), sobre a janela em que o público de remarketing (multi-fonte, incluindo a Adsplay) passou a ser usado a partir de junho.</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="ci">⚠️</div>
+      <p><b>Duas ressalvas de metodologia, para leitura correta deste gráfico:</b> (1) os leads aqui são apenas os atribuídos diretamente pelo gerenciador de cada plataforma — um recorte mais estreito que a Análise Mensal de Leads V4 (que inclui leads sem origem identificada no gerenciador). (2) o público de remarketing usado nessas campanhas <b>vem de várias fontes, não só da Adsplay</b> — a mídia programática é uma das fontes que alimentam esse público, ao lado de outras. Este gráfico mostra uma correlação temporal favorável ao canal, não uma prova causal isolada.</p>
+    </div>
+
+    <div class="split-summary">
+      <div class="csum" style="--c:var(--red-hi)">
+        <div class="cs-name">Meta Ads</div>
+        <div class="cs-val">R$ 59,86 → R$ 15,15</div>
+        <div class="cs-sub">Pico (maio, sem remarketing) → Ago 1-15 (com remarketing)</div>
+      </div>
+      <div class="csum" style="--c:var(--gold)">
+        <div class="cs-name">Google Ads</div>
+        <div class="cs-val">R$ 39,87 → R$ 14,90*</div>
+        <div class="cs-sub">*Mínimo em julho — subiu para R$37,12 em ago 1-15 (ver nota)</div>
+      </div>
+      <div class="csum" style="--c:var(--green)">
+        <div class="cs-name">TikTok Ads</div>
+        <div class="cs-val">— → R$ 8,02*</div>
+        <div class="cs-sub">*Não operou abr-jun · mínimo em julho, subiu p/ R$24,99 em ago 1-15</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">CPL mensal por canal — Bariloche (BRC 27)</div>
+        <div class="card-tag">R$ por lead atribuído no gerenciador</div>
+      </div>
+      <div class="chart-box tall"><canvas id="chart-cpl-canal"></canvas></div>
+      <div class="note-box info">
+        <b>Linha do tempo:</b> a Adsplay começou a rodar em 20/05. Abril e maio (sem remarketing estruturado) antecedem o início do canal ou coincidem com sua fase inicial. A partir de junho, remarketing de LP (Meta), remarketing + segmentação de renda (Google) e a chegada do TikTok já usando base aquecida (julho) coincidem com a queda de CPL nos três canais.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Detalhamento mês a mês</div>
+        <div class="card-tag">Leads, investimento e CPL — fonte: relatório GT + relatório multiplataforma (ago 1-15)</div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Mês</th><th>Canal</th><th>Estratégia</th><th>Leads</th><th>Investido</th><th>CPL</th></tr></thead>
+        <tbody id="tbl-cpl-detalhe"></tbody>
+      </table>
+    </div>
+
+    <div class="note-box warn">
+      <b>Agosto (1–15): Google e TikTok subiram, Meta ficou estável.</b> Google quase triplicou (R$14,90 → R$37,12) e TikTok mais que triplicou (R$8,02 → R$24,99) em relação ao pico de julho; Meta se manteve praticamente igual (R$15,00 → R$15,15). Uma hipótese plausível — a confirmar com o time — é o esgotamento do público de remarketing de Bariloche, já que a temporada está encerrando e o foco de mídia está migrando para Vale Suíço/2027, e não necessariamente uma perda de eficácia do remarketing em si. Recomenda-se confirmar essa leitura após o fechamento completo de agosto.
+    </div>
+
+    <div class="note-box good">
+      <b>Evidência direta do canal:</b> os 836 "Tráfego Assistido" reportados pela própria Adsplay, somados ao posto de "programática/cpm" como principal origem de sessão no GA4 (aba 04), são a evidência mais direta de que o canal está de fato alimentando o funil — mesmo sem uma linha de CPL própria.
+    </div>
+  </section>
+
+  <!-- ============ 06 INSIGHTS E RECOMENDAÇÃO ============ -->
+  <section class="view" id="view-insights">
+    <div class="section-head">
+      <div class="eyebrow">Síntese</div>
+      <h1 class="page-title">O que fazer com esses dados</h1>
+      <p class="page-sub">Recomendações para a decisão de continuidade da Mídia Programática, e ajustes independentemente da decisão.</p>
+    </div>
+
+    <div class="rec-list">
+      <div class="rec">
+        <div class="rec-num">01</div>
+        <div>
+          <div class="rec-title">Realocar dentro do budget da Adsplay</div>
+          <div class="rec-body">Reduzir "Categorias Educação estudar no exterior + Wishlists" (maior alcance, CTR 0,21%) e priorizar "Pais com interesse em matrícula de filho na faculdade" (CTR 7,08%) e o remarketing 30 dias — os dois segmentos que de fato geram clique qualificado.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="rec-num">02</div>
+        <div>
+          <div class="rec-title">Resolver a qualidade de tráfego antes de renovar</div>
+          <div class="rec-body">Pedir à Adsplay a exclusão explícita dos placements "Merge Restyle" e "DramaBox" (CTR 57,79% e 51,03%) e confirmar se o Tráfego Assistido (836) está livre desse ruído. Renovação sem esse ajuste corre o risco de pagar por cliques de baixo valor.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="rec-num">03</div>
+        <div>
+          <div class="rec-title">Reconhecer a contribuição — sem prova isolada</div>
+          <div class="rec-body">A coincidência temporal entre o início da Adsplay, o uso do público de remarketing e a queda de CPL em Meta, Google e TikTok (jun–jul) é favorável ao canal, mas o remarketing usa públicos de múltiplas fontes. Apresentar como evidência correlacional soma valor ao canal sem prometer uma atribuição que os dados não sustentam.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="rec-num">04</div>
+        <div>
+          <div class="rec-title">Monitorar agosto até o fechamento</div>
+          <div class="rec-body">A alta de CPL em Google e TikTok nas duas primeiras semanas de agosto pode ser esgotamento do público de Bariloche (fim de temporada) — mas precisa ser confirmada com o dado completo do mês antes de virar argumento contra o canal.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="rec-num">05</div>
+        <div>
+          <div class="rec-title">Recomendação para a decisão de continuidade</div>
+          <div class="rec-body">Manter o canal de forma condicionada: (a) exclusão dos placements suspeitos, (b) realocação para os segmentos de melhor CTR, e (c) segmentação revista para o público de pais do 9º ano na próxima temporada (Vale Suíço). O conjunto de evidências é favorável, mas a decisão deve vir com essas três condições — não como renovação automática do mesmo desenho de campanha.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  V4 Company — Avaliação de Mídia Programática (Adsplay), Travel Rock, 20/mai–18/ago/2026 · Fontes: Adsplay (Display + GA4), Relatório GT (Impacto do Remarketing no CPL), Relatório Multiplataforma (Agosto 1-15), reuniões de acompanhamento V4 × Adsplay × Travel Rock
+</footer>
+
+<script>
+const DATA = {
+  strategies: [
+    {name:'Pais c/ interesse em matrícula do filho', impressions:170719, clicks:12092, ctr:7.08},
+    {name:'Remarketing 30 dias', impressions:155913, clicks:3026, ctr:1.94},
+    {name:'Custom Intent Agências formatura + Wishlist', impressions:175244, clicks:1348, ctr:0.77},
+    {name:'Educação estudar no exterior + Wishlists', impressions:233932, clicks:498, ctr:0.21},
+  ],
+  creatives: [
+    {name:'INESQUECÍVEL 320x50', ctr:2.3, clicks:4386},
+    {name:'3RD_V1 320x50', ctr:1.95, clicks:2187},
+    {name:'3RD_V2 320x50', ctr:1.64, clicks:2276},
+    {name:'NÃO-COMUM 320x50', ctr:1.19, clicks:2610},
+  ],
+  devices: {labels:['Smartphone','Tablet','Desktop','Connected TV'], values:[90.8,5.8,2,1.4]},
+  topSites: [
+    {name:'Merge Restyle (Android)', impressions:4324, clicks:2499, ctr:57.79, flag:true},
+    {name:'DramaBox — filmes e séries (Android)', impressions:2857, clicks:1458, ctr:51.03, flag:true},
+    {name:'Jewel Coloring (Android)', impressions:33662, clicks:1604, ctr:4.77, flag:false},
+    {name:'Mr Spider Hero Shooting Puzzle (Android)', impressions:28552, clicks:935, ctr:3.27, flag:false},
+  ],
+  idade: [
+    {label:'45-54', pos:1},{label:'35-44', pos:2},{label:'55-64', pos:3},
+    {label:'65+', pos:4},{label:'25-34', pos:5},{label:'18-24', pos:6},
+  ],
+  geo: [
+    {label:'São Paulo', pos:1},{label:'Rio de Janeiro', pos:2},{label:'Salvador', pos:3},
+    {label:'Fortaleza', pos:4},{label:'Porto Alegre', pos:5},
+  ],
+  ga4devices: {labels:['Mobile','Desktop','Tablet','Smart TV'], values:[87.5,7.8,3.4,1.3]},
+  ga4gender: {labels:['Unknown','Female','Male'], values:[85.3,9.3,5.3]},
+  origem: [
+    {name:'programática / cpm', users:202, sessions:364, views:955, dur:'00:01:39', eng:99.18},
+    {name:'ig / Instagram_Reels', users:96, sessions:98, views:216, dur:'00:00:15', eng:100},
+    {name:'story / influencer', users:41, sessions:45, views:96, dur:'00:00:26', eng:100},
+    {name:'google / cpc', users:1, sessions:7, views:16, dur:'00:01:10', eng:100},
+    {name:'botao_site / site', users:5, sessions:9, views:20, dur:'00:00:34', eng:100},
+    {name:'google / organic', users:2, sessions:2, views:4, dur:'00:01:27', eng:100},
+  ],
+  cplMonths: ['Abr','Mai','Jun','Jul','Ago (1-15)'],
+  cplMeta: [36.60, 59.86, 41.80, 15.00, 15.15],
+  cplGoogle: [34.55, 39.87, 33.86, 14.90, 37.12],
+  cplTiktok: [null, null, null, 8.02, 24.99],
+  cplDetail: [
+    {mes:'Abril', canal:'Meta Ads', estrategia:'Sem remarketing', leads:272, invest:9956.47, cpl:36.60},
+    {mes:'Abril', canal:'Google Ads', estrategia:'Sem remarketing', leads:183, invest:6323.26, cpl:34.55},
+    {mes:'Maio', canal:'Meta Ads', estrategia:'Sem remarketing', leads:206, invest:12331.52, cpl:59.86},
+    {mes:'Maio', canal:'Google Ads', estrategia:'Sem remarketing', leads:100.48, invest:4006.43, cpl:39.87},
+    {mes:'Junho', canal:'Meta Ads', estrategia:'Remarketing LP (início)', leads:15, invest:626.96, cpl:41.80},
+    {mes:'Junho', canal:'Google Ads', estrategia:'Remarketing + renda', leads:171.50, invest:5806.87, cpl:33.86},
+    {mes:'Julho', canal:'Meta Ads', estrategia:'Remarketing Formulário Nativo', leads:143, invest:2205.17, cpl:15.42},
+    {mes:'Julho', canal:'Meta Ads', estrategia:'Remarketing LP', leads:14, invest:179.60, cpl:12.83},
+    {mes:'Julho', canal:'Google Ads', estrategia:'Remarketing + renda (maduro)', leads:466.17, invest:6945.22, cpl:14.90},
+    {mes:'Julho', canal:'TikTok Ads', estrategia:'Remarketing (base aquecida)', leads:151, invest:1210.61, cpl:8.02},
+    {mes:'Ago (1-15)', canal:'Meta Ads', estrategia:'Formulário Nativo', leads:152, invest:1264.95, cpl:8.32},
+    {mes:'Ago (1-15)', canal:'Meta Ads', estrategia:'Site (topo)', leads:52, invest:1631.75, cpl:31.38},
+    {mes:'Ago (1-15)', canal:'Meta Ads', estrategia:'Remarketing (site)', leads:29, invest:634.12, cpl:21.87},
+    {mes:'Ago (1-15)', canal:'Google Ads', estrategia:'Performance Max', leads:113, invest:4211.40, cpl:37.12},
+    {mes:'Ago (1-15)', canal:'TikTok Ads', estrategia:'Remarketing', leads:41, invest:1024.43, cpl:24.99},
+  ],
+};
+
+const BRL = n => 'R$\u00A0' + Number(n).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const BRL0 = n => 'R$\u00A0' + Number(n).toLocaleString('pt-BR', {minimumFractionDigits:0, maximumFractionDigits:0});
+const NUM = n => Number(n).toLocaleString('pt-BR');
+
+const COLORS = {meta:'#B3182C', google:'#FFC02A', tiktok:'#52CC5A', wine:'#8C1428', muted:'#6C6C72'};
+
+Chart.defaults.font.family = "'Montserrat', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+Chart.defaults.color = '#ABABB0';
+Chart.defaults.borderColor = '#2B2B2E';
+
+function baseGrid(){ return { color:'#2B2B2E', drawTicks:false }; }
+function deepMerge(base, extra){
+  const out = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+  for (const k in (extra||{})){
+    if (extra[k] && typeof extra[k] === 'object' && !Array.isArray(extra[k]) && base[k] && typeof base[k] === 'object'){
+      out[k] = deepMerge(base[k], extra[k]);
+    } else { out[k] = extra[k]; }
+  }
+  return out;
+}
+function baseOpts(extra){
+  const defaults = {
+    responsive:true, maintainAspectRatio:false,
+    interaction:{mode:'index', intersect:false},
+    plugins:{ legend:{display:false},
+      tooltip:{ backgroundColor:'#161618', borderColor:'#2B2B2E', borderWidth:1, titleColor:'#F5F5F5', bodyColor:'#ABABB0', padding:10, titleFont:{weight:'700'} } },
+    scales:{ x:{grid:{display:false}, ticks:{color:'#ABABB0', font:{weight:'600'}}},
+             y:{grid:baseGrid(), ticks:{color:'#6C6C72'}} }
+  };
+  return deepMerge(defaults, extra||{});
+}
+
+// --- Resumo: budget ---
+new Chart(document.getElementById('chart-budget'), {
+  type:'bar',
+  data:{ labels:['Investido','Restante do teto'], datasets:[{ data:[13987.34, 1012.66], backgroundColor:[COLORS.wine, '#2B2B2E'], borderRadius:6 }]},
+  options: baseOpts({ indexAxis:'y', plugins:{tooltip:{callbacks:{label:c=>BRL0(c.raw)}}}, scales:{x:{grid:baseGrid(), ticks:{callback:v=>BRL0(v)}}, y:{grid:{display:false}}} })
+});
+
+// --- Resumo: devices ---
+new Chart(document.getElementById('chart-devices-resumo'), {
+  type:'doughnut',
+  data:{ labels:DATA.devices.labels, datasets:[{ data:DATA.devices.values, backgroundColor:[COLORS.wine,'#5A2030','#3A3A3D','#2B2B2E'], borderColor:'#161618', borderWidth:2 }]},
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{position:'right', labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle', font:{size:11}}}, tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'%'}} } }
+});
+
+// --- Mídia: estratégias ---
+new Chart(document.getElementById('chart-estrategias'), {
+  data:{
+    labels: DATA.strategies.map(s=>s.name),
+    datasets:[
+      {type:'bar', label:'Impressões', data:DATA.strategies.map(s=>s.impressions), backgroundColor:'rgba(140,20,40,0.45)', borderRadius:6, yAxisID:'y'},
+      {type:'line', label:'CTR (%)', data:DATA.strategies.map(s=>s.ctr), borderColor:'#FFC02A', backgroundColor:'#FFC02A', tension:.3, pointRadius:6, pointBackgroundColor:'#FFC02A', borderWidth:2.5, yAxisID:'y1'},
+    ]
+  },
+  options: baseOpts({
+    plugins:{ legend:{display:true, position:'top', align:'end', labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle', font:{weight:'700', size:11.5}}},
+      tooltip:{callbacks:{label:c=> c.dataset.label + ': ' + (c.dataset.yAxisID==='y1' ? c.raw+'%' : NUM(c.raw)) }} },
+    scales:{
+      x:{grid:{display:false}, ticks:{font:{size:10.5}}},
+      y:{position:'left', grid:baseGrid(), ticks:{callback:v=>NUM(v)}},
+      y1:{position:'right', grid:{display:false}, ticks:{callback:v=>v+'%'}, suggestedMin:0, suggestedMax:8}
+    }
+  })
+});
+
+// --- Mídia: criativos ---
+new Chart(document.getElementById('chart-criativos'), {
+  type:'bar',
+  data:{ labels:DATA.creatives.map(c=>c.name), datasets:[{ data:DATA.creatives.map(c=>c.ctr), backgroundColor:COLORS.wine, borderRadius:6 }]},
+  options: baseOpts({ indexAxis:'y', plugins:{tooltip:{callbacks:{label:c=>'CTR '+c.raw+'%'}}}, scales:{x:{grid:baseGrid(), ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}, ticks:{font:{size:11}}}} })
+});
+
+// --- Mídia: rank idade/geo ---
+function renderRank(hostId, items){
+  const host = document.getElementById(hostId);
+  const n = items.length;
+  items.forEach(it=>{
+    const width = 100 - ((it.pos-1) * (70/(n-1)));
+    const row = document.createElement('div');
+    row.className = 'rank-row';
+    row.innerHTML = `<div class="r-pos">${it.pos}º</div><div class="r-label">${it.label}</div><div class="r-bar-bg"><div class="r-bar" style="width:${width}%"></div></div>`;
+    host.appendChild(row);
+  });
+}
+renderRank('rank-idade', DATA.idade);
+renderRank('rank-geo', DATA.geo);
+
+// --- Qualidade: top sites table ---
+const sitesHost = document.getElementById('tbl-sites');
+DATA.topSites.forEach(s=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${s.name}</td><td>${NUM(s.impressions)}</td><td>${NUM(s.clicks)}</td><td class="${s.flag?'flag':''}">${s.ctr}%${s.flag?' ⚠':''}</td><td>${s.flag?'<span class="pill danger">revisar</span>':'<span class="pill muted">ok</span>'}</td>`;
+  sitesHost.appendChild(tr);
+});
+
+// --- GA4 charts ---
+new Chart(document.getElementById('chart-ga4-devices'), {
+  type:'doughnut',
+  data:{ labels:DATA.ga4devices.labels, datasets:[{ data:DATA.ga4devices.values, backgroundColor:[COLORS.wine,'#5A2030','#3A3A3D','#2B2B2E'], borderColor:'#161618', borderWidth:2 }]},
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{position:'right', labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle', font:{size:11}}}, tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'%'}} } }
+});
+new Chart(document.getElementById('chart-ga4-gender'), {
+  type:'doughnut',
+  data:{ labels:DATA.ga4gender.labels, datasets:[{ data:DATA.ga4gender.values, backgroundColor:['#3A3A3D',COLORS.wine,'#5A2030'], borderColor:'#161618', borderWidth:2 }]},
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{position:'right', labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle', font:{size:11}}}, tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'%'}} } }
+});
+
+// --- GA4: origem table ---
+const origemHost = document.getElementById('tbl-origem');
+DATA.origem.forEach((o,i)=>{
+  const tr = document.createElement('tr');
+  const hi = i===0;
+  tr.innerHTML = `<td>${hi?'<b>'+o.name+'</b>':o.name}</td><td>${NUM(o.users)}</td><td>${NUM(o.sessions)}</td><td>${NUM(o.views)}</td><td>${o.dur}</td><td>${o.eng}%</td>`;
+  origemHost.appendChild(tr);
+});
+
+// --- CPL chart ---
+new Chart(document.getElementById('chart-cpl-canal'), {
+  type:'line',
+  data:{ labels:DATA.cplMonths, datasets:[
+    {label:'Meta Ads', data:DATA.cplMeta, borderColor:COLORS.meta, backgroundColor:COLORS.meta, tension:.3, pointRadius:5, borderWidth:2.5, spanGaps:true},
+    {label:'Google Ads', data:DATA.cplGoogle, borderColor:COLORS.google, backgroundColor:COLORS.google, tension:.3, pointRadius:5, borderWidth:2.5, spanGaps:true},
+    {label:'TikTok Ads', data:DATA.cplTiktok, borderColor:COLORS.tiktok, backgroundColor:COLORS.tiktok, tension:.3, pointRadius:5, borderWidth:2.5, spanGaps:false},
+  ]},
+  options: baseOpts({
+    plugins:{ legend:{display:true, position:'top', align:'end', labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle', font:{weight:'700', size:11.5}}},
+      tooltip:{callbacks:{label:c=> c.dataset.label+': '+(c.raw==null?'sem operação':BRL(c.raw))}} },
+    scales:{ x:{grid:{display:false}}, y:{grid:baseGrid(), ticks:{callback:v=>BRL0(v)}} }
+  })
+});
+
+// --- CPL detail table ---
+const cplHost = document.getElementById('tbl-cpl-detalhe');
+DATA.cplDetail.forEach(r=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><b>${r.mes}</b></td><td>${r.canal}</td><td>${r.estrategia}</td><td>${NUM(r.leads)}</td><td>${BRL(r.invest)}</td><td><b>${BRL(r.cpl)}</b></td>`;
+  cplHost.appendChild(tr);
+});
+
+// --- Tabs ---
+document.querySelectorAll('#tabnav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#tabnav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
